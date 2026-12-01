@@ -175,11 +175,15 @@ class SamC extends HTMLElement {
       <path id="mouth" d="M57,42C60,42.026 68,42.026 71,42" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="mouth_positive" d="M56,37C58.023,45 70,45 72.023,37" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="mouth_positive_active" d="M56,37C58.025,38.972 70.002,39.03 72.023,37" style="fill:none;stroke:black;stroke-width:1.5px;"/>
+      <path id="left_white" d="M54,27L54,32L60,32L60,27" style="fill:white;transform-box:fill-box;transform-origin:bottom;"/>
+      <path id="left_white_active" d="M53.5,26L53.5,32L60,32L60,26"/>
       <path id="left_eye" d="M54,27L54,32L60,32L60,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="left_eye_active" d="M53.5,26L53.5,32L60,32L60,26" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="left_eyelid" d="M54,27L60,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
       <path id="left_eyelid_active" d="M53.5,26L60,26" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
       <circle id="left_pupil" cx="57.046" cy="29.5" r="1.25"/>
+      <path id="right_white" d="M68,27L68,32L74,32L74,27" style="fill:white;transform-box:fill-box;transform-origin:bottom;"/>
+      <path id="right_white_active" d="M68,26L68,32L74.5,32L74.5,26"/>
       <path id="right_eye" d="M68,27L68,32L74,32L74,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="right_eye_active" d="M68,26L68,32L74.5,32L74.5,26" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="right_eyelid" d="M68,27L74,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
@@ -245,6 +249,17 @@ class SamC extends HTMLElement {
         path: elements.right_eyebrow,
         dominant: interpolator(elements.right_eyebrow, elements.right_eyebrow_dominant),
         submissive: interpolator(elements.right_eyebrow, elements.right_eyebrow_submissive),
+      },
+    ]
+
+    this.parts.whites = [
+      {
+        path: elements.left_white,
+        active: interpolator(elements.left_white, elements.left_white_active),
+      },
+      {
+        path: elements.right_white,
+        active: interpolator(elements.right_white, elements.right_white_active),
       },
     ]
 
@@ -323,8 +338,10 @@ class SamC extends HTMLElement {
       'left_eyebrow_submissive',
       'right_eyebrow_dominant',
       'right_eyebrow_submissive',
+      'left_white_active',
       'left_eye_active',
       'left_eyelid_active',
+      'right_white_active',
       'right_eye_active',
       'right_eyelid_active',
       'chest_up',
@@ -453,6 +470,10 @@ class SamC extends HTMLElement {
     // When arousal goes from neutral to low-energy, the upper eyelid moves down. When arousal goes
     // from neutral to high-energy, the eyes get slightly bigger.
     if (this.arousal < 0) {
+      this.parts.whites.forEach((white) => {
+        white.path.setAttribute('transform', `scale(1, ${1 - this.arousal ** 2 * 0.5})`)
+      })
+
       this.parts.eyes.forEach((eye) => {
         eye.path.setAttribute('d', eye.active(0))
       })
@@ -462,6 +483,10 @@ class SamC extends HTMLElement {
         eyelid.path.setAttribute('d', eyelid.active(0))
       })
     } else {
+      this.parts.whites.forEach((white) => {
+        white.path.setAttribute('d', white.active(this.arousal))
+      })
+
       this.parts.eyes.forEach((eye) => {
         eye.path.setAttribute('d', eye.active(this.arousal))
       })
