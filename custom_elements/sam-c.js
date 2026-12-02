@@ -179,15 +179,15 @@ class SamC extends HTMLElement {
       <path id="left_white_active" d="M53.5,26L53.5,32L60,32L60,26"/>
       <path id="left_eye" d="M54,27L54,32L60,32L60,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="left_eye_active" d="M53.5,26L53.5,32L60,32L60,26"/>
-      <path id="left_eyelid" d="M54,27L60,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
-      <path id="left_eyelid_active" d="M53.5,26L60,26"/>
+      <path id="left_eyelid" d="M54.1,27L59.9,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
+      <path id="left_eyelid_active" d="M53.6,26L59.9,26"/>
       <circle id="left_pupil" cx="57.046" cy="29.5" r="1.25" style="fill:black;"/>
       <path id="right_white" d="M68,27L68,32L74,32L74,27" style="fill:white;transform-box:fill-box;transform-origin:bottom;"/>
       <path id="right_white_active" d="M68,26L68,32L74.5,32L74.5,26"/>
       <path id="right_eye" d="M68,27L68,32L74,32L74,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="right_eye_active" d="M68,26L68,32L74.5,32L74.5,26"/>
-      <path id="right_eyelid" d="M68,27L74,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
-      <path id="right_eyelid_active" d="M68,26L74.5,26"/>
+      <path id="right_eyelid" d="M68.1,27L73.9,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
+      <path id="right_eyelid_active" d="M68.1,26L74.4,26"/>
       <circle id="right_pupil" cx="71.046" cy="29.5" r="1.25" style="fill:black;"/>
       <path id="left_eyebrow" d="M54,24L59,24" style="fill:none;stroke:black;stroke-width:1.5px;"/>
       <path id="left_eyebrow_submissive" d="M54,24.5L59,21.5"/>
