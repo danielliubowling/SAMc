@@ -27,7 +27,7 @@ dominant. Animation can be enabled and disabled using the `animate` boolean attr
 ## Demos
 
 An animated instance of SAMc with sliders to change valence, arousal, and dominance can be found in
-[demos/dynamic.html](./demos/dynamic.html) while [demos/dynamic.html](./demos/dynamic.html) displays
+[demos/dynamic.html](./demos/dynamic.html) while [demos/static.html](./demos/static.html) displays
 25 different combinations of valence, arousal, and dominance values with animation disabled.
 
 Note that JS modules can’t be loaded locally (with a `file://` URL) so you’ll need to run a local
