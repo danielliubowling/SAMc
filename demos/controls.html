@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SAMc controls</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body
+    {
+      min-height: 100svh;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
+    main > div
+    {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100svh;
+    }
+    @media (max-width: 40rem) {
+      main > div
+      {
+        flex-direction: column-reverse;
+      }
+    }
+    div.controls
+    {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    div.sam
+    {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    sam-c
+    {
+      position: absolute;
+      inset: 0;
+    }
+    div.label
+    {
+      padding: 0.125rem;
+    }
+    div.control:has(valence-arousal-control)
+    {
+      display: grid;
+      grid-template-columns: 1fr min-content 1fr;
+      grid-template-rows: 1fr min-content 1fr;
+      grid-template-areas:
+        '. top .'
+        'left control right'
+        '. bottom .';
+      justify-items: center;
+      align-items: center;
+    }
+    div.label.top
+    {
+      grid-area: top;
+    }
+    div.label.right
+    {
+      grid-area: right;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    div.label.bottom
+    {
+      grid-area: bottom;
+    }
+    div.label.left
+    {
+      grid-area: left;
+      writing-mode: sideways-lr;
+      text-orientation: mixed;
+    }
+    valence-arousal-control
+    {
+      width: max(25vw, 16rem);
+      height: max(25vw, 16rem);
+      grid-area: control;
+    }
+    div.control:has(dominance-control)
+    {
+      width: min-content;
+    }
+    div.control:has(dominance-control) div.labels
+    {
+      display: flex;
+      justify-content: space-between
+    }
+    dominance-control
+    {
+      width: max(25vw, 16rem)
+    }
+  </style>
+  <script type="module" src="../custom_elements/sam-c-controls.js"></script>
+  <script type="module" src="../custom_elements/sam-c.js"></script>
+</head>
+<body>
+
+<main>
+  <div>
+    <div class="controls">
+      <div class="control">
+        <div class="label top">High-energy</div>
+        <div class="label right">Positive</div>
+        <div class="label bottom">Low-energy</div>
+        <div class="label left">Negative</div>
+        <valence-arousal-control></valence-arousal-control>
+      </div>
+      <div class="control">
+        <div class="labels">
+          <div class="label">Submissive</div>
+          <div class="label">Dominant</div>
+        </div>
+        <dominance-control></dominance-control>
+      </div>
+    </div>
+    <div class="sam">
+      <sam-c animate></sam-c>
+    </div>
+  </div>
+
+  <script>
+    const valenceArousalControl = document.querySelector('valence-arousal-control')
+    const dominanceControl = document.querySelector('dominance-control')
+    const sam = document.querySelector('sam-c')
+    function samColor() {
+      return `color-mix(in srgb-linear, ${valenceArousalControl.getAttribute('color')} 75%, white)`
+    }
+    dominanceControl.addEventListener('input', () => {
+      valenceArousalControl.setAttribute('dominance', dominanceControl.getAttribute('dominance'))
+      sam.setAttribute('dominance', dominanceControl.getAttribute('dominance'))
+      sam.style.color = samColor()
+    })
+    valenceArousalControl.addEventListener('input', () => {
+      sam.setAttribute('valence', valenceArousalControl.getAttribute('valence'))
+      sam.setAttribute('arousal', valenceArousalControl.getAttribute('arousal'))
+      sam.style.color = samColor()
+    })
+    document.addEventListener('DOMContentLoaded', () => {
+      sam.style.color = samColor()
+    })
+  </script>
+</main>
+
+</body>
+</html>
