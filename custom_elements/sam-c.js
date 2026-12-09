@@ -13,7 +13,8 @@
  *
  * The `valence`, `arousal` and `dominance` attributes can be set from -1 to 1 (valence goes from
  * negative to positive, arousal from low-energy to high-energy, and dominance from submissive to
- * dominant. Animation can be enabled and disabled usign the `animate` boolean attribute.
+ * dominant. Animation can be enabled and disabled usign the `animate` boolean attribute. A body
+ * color can be set using a `color` style property on the element.
  */
 
 // Returns the given value as a float if it is a number, and returns it unchanged otherwise.
@@ -159,54 +160,97 @@ class SamC extends HTMLElement {
     // The head contains eyebrows, eyes, a nose, and a mouth. The nose remains static. The shape
     // and position of the eyebrows, eyes, and mouth depend on valence, arousal, and dominance.
     this.wrapper.innerHTML = `
-      <svg width="100%" height="100%" viewBox="0 0 128 144" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
-      <rect id="hair" x="40" y="8" width="48" height="24" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="upper_body" d="M32,80L16,80L16,50L48,50L48,16L80,16L80,50L112,50L112,80L96,80" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="upper_body_submissive" d="M32,88L20,88L20,60L47.5,48L47.5,16L80.5,16L80.5,48L108,56L108,88L96,88" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="upper_body_dominant" d="M32,80L16,80L15,47L48,48L48,15L80,15L80,48L113,47L112,80L96,80" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="lower_body" d="M32,66L32,112L16,112L16,128L48,128L48,112L80,112L80,128L112,128L112,112L96,112L96,66" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="lower_body_submissive" d="M32,70L32,112L24,112L24,128L56,128L56,113L72,113L72,128L104,128L104,112L96,112L96,70" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="lower_body_dominant" d="M33,64L31,110L15,110L15,128L47,128L47,111L81,111L81,128L113,128L113,110L97,110L95,64" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="chest" d="M64,64C66.923,64 69.664,64.687 72.023,65.887C76.791,68.312 80,72.831 80,78C80,81.837 78.232,85.316 75.371,87.845C72.47,90.41 68.446,92 64,92C57.92,92 52.628,89.026 49.921,84.652C48.696,82.673 48,80.407 48,78C48,74.762 49.259,71.778 51.373,69.405C54.301,66.117 58.87,64 64,64Z" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="chest_up" d="M64,60C68.501,60 72.656,61.341 76,63.603C80.857,66.888 84,72.116 84,78C84,83.347 81.404,88.152 77.286,91.45C73.752,94.28 69.097,96 64,96C56.762,96 50.417,92.532 46.906,87.343C45.062,84.619 44,81.42 44,78C44,73.315 45.993,69.046 49.256,65.843C52.914,62.252 58.167,60 64,60Z" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="nose" d="M62,34L62,35L66,35L66,34" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="mouth_negative" d="M56.023,47C58.023,39 70.023,39 72.023,47" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="mouth_negative_active" d="M56.023,47C58.023,46.002 70.023,45.961 72.023,47" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="mouth" d="M57,42C60,42.026 68,42.026 71,42" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="mouth_positive" d="M56,37C58.023,45 70,45 72.023,37" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="mouth_positive_active" d="M56,37C58.025,38.972 70.002,39.03 72.023,37" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_eye" d="M54,27L54,32L60,32L60,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_eye_active" d="M53.5,26L53.5,32L60,32L60,26" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_eyelid" d="M54,27L60,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
-      <path id="left_eyelid_active" d="M53.5,26L60,26" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
+      <svg width="100%" height="100%" viewBox="0 0 128 144" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <rect id="hair" class="colored" x="40" y="8" width="48" height="24"/>
+      <path id="upper_body" class="colored" d="M32,80L16,80L16,50L48,50L48,16L80,16L80,50L112,50L112,80L96,80"/>
+      <path id="upper_body_submissive" d="M32,88L20,88L20,60L47.5,48L47.5,16L80.5,16L80.5,48L108,56L108,88L96,88"/>
+      <path id="upper_body_dominant" d="M32,80L16,80L15,47L48,48L48,15L80,15L80,48L113,47L112,80L96,80"/>
+      <path id="lower_body" class="colored" d="M32,66L32,112L16,112L16,128L48,128L48,112L80,112L80,128L112,128L112,112L96,112L96,66"/>
+      <path id="lower_body_submissive" d="M32,70L32,112L24,112L24,128L56,128L56,113L72,113L72,128L104,128L104,112L96,112L96,70"/>
+      <path id="lower_body_dominant" d="M33,64L31,110L15,110L15,128L47,128L47,111L81,111L81,128L113,128L113,110L97,110L95,64"/>
+      <path id="chest" class="white" d="M64,64C66.923,64 69.664,64.687 72.023,65.887C76.791,68.312 80,72.831 80,78C80,81.837 78.232,85.316 75.371,87.845C72.47,90.41 68.446,92 64,92C57.92,92 52.628,89.026 49.921,84.652C48.696,82.673 48,80.407 48,78C48,74.762 49.259,71.778 51.373,69.405C54.301,66.117 58.87,64 64,64Z"/>
+      <path id="chest_up" d="M64,60C68.501,60 72.656,61.341 76,63.603C80.857,66.888 84,72.116 84,78C84,83.347 81.404,88.152 77.286,91.45C73.752,94.28 69.097,96 64,96C56.762,96 50.417,92.532 46.906,87.343C45.062,84.619 44,81.42 44,78C44,73.315 45.993,69.046 49.256,65.843C52.914,62.252 58.167,60 64,60Z"/>
+      <path id="nose" d="M62,34L62,35L66,35L66,34"/>
+      <path id="mouth_negative" d="M56.023,47C58.023,39 70.023,39 72.023,47"/>
+      <path id="mouth_negative_active" d="M56.023,47C58.023,46.002 70.023,45.961 72.023,47"/>
+      <path id="mouth" d="M57,42C60,42.026 68,42.026 71,42"/>
+      <path id="mouth_positive" d="M56,37C58.023,45 70,45 72.023,37"/>
+      <path id="mouth_positive_active" d="M56,37C58.025,38.972 70.002,39.03 72.023,37"/>
+      <path id="left_sclera" class="sclera white" d="M54,27L54,32L60,32L60,27"/>
+      <path id="left_sclera_active" d="M53.5,26L53.5,32L60,32L60,26"/>
+      <path id="left_eye" d="M54,27L54,32L60,32L60,27"/>
+      <path id="left_eye_active" d="M53.5,26L53.5,32L60,32L60,26"/>
+      <path id="left_eyelid" d="M54.1,27L59.9,27"/>
+      <path id="left_eyelid_active" d="M53.6,26L59.9,26"/>
       <circle id="left_pupil" cx="57.046" cy="29.5" r="1.25"/>
-      <path id="right_eye" d="M68,27L68,32L74,32L74,27" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="right_eye_active" d="M68,26L68,32L74.5,32L74.5,26" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="right_eyelid" d="M68,27L74,27" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
-      <path id="right_eyelid_active" d="M68,26L74.5,26" style="fill:none;stroke:black;stroke-width:1.5px;stroke-linecap:butt;"/>
+      <path id="right_sclera" class="sclera white" d="M68,27L68,32L74,32L74,27"/>
+      <path id="right_sclera_active" d="M68,26L68,32L74.5,32L74.5,26"/>
+      <path id="right_eye" d="M68,27L68,32L74,32L74,27"/>
+      <path id="right_eye_active" d="M68,26L68,32L74.5,32L74.5,26"/>
+      <path id="right_eyelid" d="M68.1,27L73.9,27"/>
+      <path id="right_eyelid_active" d="M68.1,26L74.4,26"/>
       <circle id="right_pupil" cx="71.046" cy="29.5" r="1.25"/>
-      <path id="left_eyebrow" d="M54,24L59,24" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_eyebrow_submissive" d="M54,24.5L59,21.5" style="fill:none;stroke:rgb(255,0,0);stroke-width:1.5px;"/>
-      <path id="left_eyebrow_dominant" d="M53.5,21L59,24" style="fill:none;stroke:rgb(255,0,237);stroke-width:1.5px;"/>
-      <path id="right_eyebrow" d="M69,24L74,24" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="right_eyebrow_submissive" d="M69,21.5L74,24.5" style="fill:none;stroke:rgb(255,0,0);stroke-width:1.5px;"/>
-      <path id="right_eyebrow_dominant" d="M69,24L74.5,21" style="fill:none;stroke:rgb(255,0,237);stroke-width:1.5px;"/>
-      <path id="right_heart" d="M66.305,85.372C62.288,89.483 58.208,86.752 56,82.928C53.792,79.104 54.328,74.656 57.196,73C60.064,71.344 65.042,73.223 67.55,79.223" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="right_heart_contracted" d="M66.485,85.09C62.374,89.589 58.18,85.489 55.696,81.187C53.213,76.886 53.735,72.528 56.124,71.148C58.514,69.768 64.09,72.613 66.219,78.188" style="fill:none;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_heart" d="M64,76.781C65.349,74.666 67.338,73.76 69.33,74.294C71.995,75.008 73.347,78.618 72.348,82.35C71.348,86.081 67.491,89.699 64,86.813" style="fill:white;stroke:black;stroke-width:1.5px;"/>
-      <path id="left_heart_contracted" d="M64.867,76.58C65.743,73.312 68.118,71.899 69.847,72.362C71.98,72.934 73.474,77.207 72.403,81.205C71.332,85.203 68.094,89.699 64.484,86.424" style="fill:white;stroke:black;stroke-width:1.5px;"/>
+      <path id="left_eyebrow" d="M54,24L59,24"/>
+      <path id="left_eyebrow_submissive" d="M54,24.5L59,21.5"/>
+      <path id="left_eyebrow_dominant" d="M53.5,21L59,24"/>
+      <path id="right_eyebrow" d="M69,24L74,24"/>
+      <path id="right_eyebrow_submissive" d="M69,21.5L74,24.5"/>
+      <path id="right_eyebrow_dominant" d="M69,24L74.5,21"/>
+      <path id="right_heart" class="stroked colored" d="M66.305,85.372C62.288,89.483 58.208,86.752 56,82.928C53.792,79.104 54.328,74.656 57.196,73C60.064,71.344 65.042,73.223 67.55,79.223"/>
+      <path id="right_heart_contracted" d="M66.485,85.09C62.374,89.589 58.18,85.489 55.696,81.187C53.213,76.886 53.735,72.528 56.124,71.148C58.514,69.768 64.09,72.613 66.219,78.188"/>
+      <path id="left_heart" class="stroked colored" d="M64,76.781C65.349,74.666 67.338,73.76 69.33,74.294C71.995,75.008 73.347,78.618 72.348,82.35C71.348,86.081 67.491,89.699 64,86.813"/>
+      <path id="left_heart_contracted" d="M64.867,76.58C65.743,73.312 68.118,71.899 69.847,72.362C71.98,72.934 73.474,77.207 72.403,81.205C71.332,85.203 68.094,89.699 64.484,86.424"/>
       </svg>
     `
 
     // Create a style element with the CSS needed to make the SVG image contain the element.
     const style = document.createElement('style')
     style.textContent = `
-      div,
-      svg
+      :host
       {
+        position: relative;
         display: block;
         width: 100%;
         height: 100%;
+        color: white;
+      }
+      svg
+      {
+        position: absolute;
+        inset: 0
+        display: block;
+        fill-rule: evenodd;
+        clip-rule: evenodd;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-miterlimit: 1.5;
+      }
+      circle
+      {
+        fill: black;
+      }
+      path
+      {
+        fill: none;
+      }
+      path,
+      rect
+      {
+        stroke: black;
+        stroke-width: 1.5px;
+      }
+      path.sclera
+      {
+        transform-box: fill-box;
+        transform-origin: bottom;
+      }
+      .white
+      {
+        fill: white;
+      }
+      .colored
+      {
+        fill: currentColor;
       }
     `
 
@@ -245,6 +289,17 @@ class SamC extends HTMLElement {
         path: elements.right_eyebrow,
         dominant: interpolator(elements.right_eyebrow, elements.right_eyebrow_dominant),
         submissive: interpolator(elements.right_eyebrow, elements.right_eyebrow_submissive),
+      },
+    ]
+
+    this.parts.scleras = [
+      {
+        path: elements.left_sclera,
+        active: interpolator(elements.left_sclera, elements.left_sclera_active),
+      },
+      {
+        path: elements.right_sclera,
+        active: interpolator(elements.right_sclera, elements.right_sclera_active),
       },
     ]
 
@@ -323,8 +378,10 @@ class SamC extends HTMLElement {
       'left_eyebrow_submissive',
       'right_eyebrow_dominant',
       'right_eyebrow_submissive',
+      'left_sclera_active',
       'left_eye_active',
       'left_eyelid_active',
+      'right_sclera_active',
       'right_eye_active',
       'right_eyelid_active',
       'chest_up',
@@ -435,9 +492,13 @@ class SamC extends HTMLElement {
     const mouthInterpolator = interpolator(pathInterpolated, cloneInterpolated)
     this.parts.mouth.path.setAttribute('d', joinPath(pathInterpolated))
     if (this.arousal > 0) {
+      this.parts.mouth.path.classList.add('white')
+      this.parts.mouth.clone.classList.add('colored')
       this.parts.mouth.clone.setAttribute('d', mouthInterpolator(Math.abs(this.arousal)))
       this.parts.mouth.clone.style.visibility = 'visible'
     } else {
+      this.parts.mouth.path.classList.remove('white')
+      this.parts.mouth.clone.classList.remove('colored')
       this.parts.mouth.clone.style.visibility = 'hidden'
     }
 
@@ -453,6 +514,10 @@ class SamC extends HTMLElement {
     // When arousal goes from neutral to low-energy, the upper eyelid moves down. When arousal goes
     // from neutral to high-energy, the eyes get slightly bigger.
     if (this.arousal < 0) {
+      this.parts.scleras.forEach((sclera) => {
+        sclera.path.setAttribute('transform', `scale(1, ${1 - this.arousal ** 2 * 0.5})`)
+      })
+
       this.parts.eyes.forEach((eye) => {
         eye.path.setAttribute('d', eye.active(0))
       })
@@ -462,6 +527,10 @@ class SamC extends HTMLElement {
         eyelid.path.setAttribute('d', eyelid.active(0))
       })
     } else {
+      this.parts.scleras.forEach((sclera) => {
+        sclera.path.setAttribute('d', sclera.active(this.arousal))
+      })
+
       this.parts.eyes.forEach((eye) => {
         eye.path.setAttribute('d', eye.active(this.arousal))
       })
