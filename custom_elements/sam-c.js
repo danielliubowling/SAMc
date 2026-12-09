@@ -13,7 +13,8 @@
  *
  * The `valence`, `arousal` and `dominance` attributes can be set from -1 to 1 (valence goes from
  * negative to positive, arousal from low-energy to high-energy, and dominance from submissive to
- * dominant. Animation can be enabled and disabled usign the `animate` boolean attribute.
+ * dominant. Animation can be enabled and disabled usign the `animate` boolean attribute. A body
+ * color can be set using a `color` style property on the element.
  */
 
 // Returns the given value as a float if it is a number, and returns it unchanged otherwise.
@@ -205,15 +206,19 @@ class SamC extends HTMLElement {
     // Create a style element with the CSS needed to make the SVG image contain the element.
     const style = document.createElement('style')
     style.textContent = `
-      div,
-      svg
+      :host
       {
+        position: relative;
         display: block;
         width: 100%;
         height: 100%;
+        color: white;
       }
       svg
       {
+        position: absolute;
+        inset: 0
+        display: block;
         fill-rule: evenodd;
         clip-rule: evenodd;
         stroke-linecap: round;
@@ -245,7 +250,7 @@ class SamC extends HTMLElement {
       }
       .colored
       {
-        fill: rgb(236 236 240);
+        fill: currentColor;
       }
     `
 
